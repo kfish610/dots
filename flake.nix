@@ -18,6 +18,9 @@
 
     winapps.url = "github:winapps-org/winapps";
     winapps.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-mineral.url = "github:nix-community/nix-mineral";
+    nix-mineral.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -28,6 +31,7 @@
       stylix,
       dank-material-shell,
       winapps,
+      nix-mineral,
       ...
     }:
     let
@@ -86,6 +90,12 @@
         klaptop = mkGuiSystem ./hosts/klaptop "laptop";
 
         kdesktop = mkGuiSystem ./hosts/kdesktop "desktop";
+
+        kserver = mkSystem {
+          host = ./hosts/kserver;
+          info = [ "server" ];
+          modules = [ nix-mineral.nixosModules.nix-mineral ];
+        };
 
         wsl = mkSystem {
           host = ./hosts/wsl.nix;
