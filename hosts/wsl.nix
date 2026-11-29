@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  imports = [ ./base.nix ];
+  imports = [ ../modules/base.nix ];
 
   networking.hostName = "wsl";
 

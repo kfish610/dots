@@ -44,7 +44,7 @@ in
     after = [ "wait-for-tray" ];
   };
 
-  # Set as SSH_ASKPASS by programs.ssh.askPassword in modules/linux.nix
+  # Set as SSH_ASKPASS by programs.ssh.askPassword in modules/gui.nix
   lib.bitwarden.askpass = pkgs.writeShellApplication {
     name = "bw-askpass";
     runtimeInputs = [

@@ -6,13 +6,7 @@
 }:
 
 {
-  imports = [
-    ./stylix
-    ./base.nix
-  ];
-
-  # Use chrony for time synchronization (instead of systemd-timesyncd)
-  services.chrony.enable = true;
+  imports = [ ./stylix ];
 
   # Use networkmanager for networking
   networking.networkmanager = {
@@ -72,13 +66,6 @@
     pulse.enable = true;
   };
 
-  zramSwap.enable = true;
-
-  systemd.oomd = {
-    enableRootSlice = true;
-    enableUserSlices = true;
-  };
-
   # Misc. services
   services.printing.enable = true;
 
@@ -111,7 +98,7 @@
     (final: prev: {
       bitwarden-desktop =
         lib.warnIfNot (lib.versionOlder prev.bitwarden-desktop.version "2026.11.0")
-          "nixpkgs has bitwarden-desktop ${prev.bitwarden-desktop.version}; drop the override in modules/linux.nix"
+          "nixpkgs has bitwarden-desktop ${prev.bitwarden-desktop.version}; drop the override in modules/gui.nix"
           prev.bitwarden-desktop.overrideAttrs
           (
             finalAttrs: old: {

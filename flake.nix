@@ -47,18 +47,34 @@
         };
       };
 
-      mkLinuxSystem =
-        module: info:
+      mkSystem =
+        {
+          host,
+          info ? [ ],
+          modules ? [ ],
+        }:
         nixpkgs.lib.nixosSystem {
           inherit system;
           modules = [
-            module
+            host
 
             home-manager.nixosModules.home-manager
             (mkHmModule info)
+          ]
+          ++ modules;
+        };
 
+      mkGuiSystem =
+        host: tag:
+        mkSystem {
+          inherit host;
+          info = [
+            "gui"
+            "dev"
+            tag
+          ];
+          modules = [
             stylix.nixosModules.stylix
-
             { home-manager.sharedModules = [ dank-material-shell.homeModules.dank-material-shell ]; }
           ];
         };
@@ -67,32 +83,17 @@
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
 
       nixosConfigurations = {
-        klaptop = mkLinuxSystem ./modules/klaptop.nix [
-          "gui"
-          "dev"
-          "laptop"
-        ];
+        klaptop = mkGuiSystem ./hosts/klaptop "laptop";
 
-        kdesktop = mkLinuxSystem ./modules/kdesktop.nix [
-          "gui"
-          "dev"
-          "desktop"
-        ];
+        kdesktop = mkGuiSystem ./hosts/kdesktop "desktop";
 
-        wsl = nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs.nixos-wsl = nixos-wsl;
-          modules = [
-            ./modules/wsl.nix
-
-            nixos-wsl.nixosModules.default
-
-            home-manager.nixosModules.home-manager
-            (mkHmModule [
-              "wsl"
-              "dev"
-            ])
+        wsl = mkSystem {
+          host = ./hosts/wsl.nix;
+          info = [
+            "wsl"
+            "dev"
           ];
+          modules = [ nixos-wsl.nixosModules.default ];
         };
       };
     };
