@@ -68,12 +68,14 @@
 
       nixosConfigurations = {
         klaptop = mkLinuxSystem ./modules/klaptop.nix [
-          "linux"
+          "gui"
+          "dev"
           "laptop"
         ];
 
         kdesktop = mkLinuxSystem ./modules/kdesktop.nix [
-          "linux"
+          "gui"
+          "dev"
           "desktop"
         ];
 
@@ -86,7 +88,10 @@
             nixos-wsl.nixosModules.default
 
             home-manager.nixosModules.home-manager
-            (mkHmModule [ "wsl" ])
+            (mkHmModule [
+              "wsl"
+              "dev"
+            ])
           ];
         };
       };

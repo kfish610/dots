@@ -86,7 +86,7 @@
   programs = {
     # Session-level plumbing: niri-session for greetd, xdg portals, polkit,
     # dconf, pam.services.swaylock, gnome-keyring, XDG autostart.
-    # Actual niri configuration lives in home/desktop/niri.linux.nix.
+    # Actual niri configuration lives in home/desktop/niri.gui.nix.
     niri.enable = true;
 
     wireshark = {

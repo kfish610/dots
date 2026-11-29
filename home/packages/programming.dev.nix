@@ -15,6 +15,10 @@
     settings.prefix = "\${HOME}/.npm-global";
   };
 
+  home.sessionPath = [
+    "$HOME/.npm-global/bin"
+  ];
+
   home.packages = with pkgs; [
     # Agda
     (agda.withPackages (

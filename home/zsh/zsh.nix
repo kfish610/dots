@@ -3,10 +3,6 @@
 {
   home.file.".p10k.zsh".source = ./.p10k.zsh;
 
-  home.sessionPath = [
-    "$HOME/.npm-global/bin"
-  ];
-
   programs.zsh = {
     enable = true;
     autocd = true;
