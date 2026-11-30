@@ -21,6 +21,14 @@
 
     nix-mineral.url = "github:nix-community/nix-mineral";
     nix-mineral.inputs.nixpkgs.follows = "nixpkgs";
+
+    agenix.url = "github:ryantm/agenix";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
+
+    wonderdraft-deb = {
+      url = "git+ssh://git@github.com/kfish610/wonderdraft-deb.git?lfs=1";
+      flake = false;
+    };
   };
 
   outputs =
@@ -32,6 +40,8 @@
       dank-material-shell,
       winapps,
       nix-mineral,
+      agenix,
+      wonderdraft-deb,
       ...
     }:
     let
@@ -47,7 +57,7 @@
 
         home-manager.extraSpecialArgs = {
           systemInfo = info;
-          inherit winapps;
+          inherit agenix winapps wonderdraft-deb;
         };
       };
 
@@ -62,6 +72,7 @@
           modules = [
             host
 
+            agenix.nixosModules.default
             home-manager.nixosModules.home-manager
             (mkHmModule info)
           ]

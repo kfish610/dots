@@ -134,6 +134,11 @@
   # Docker setup
   virtualisation.docker.enable = true;
 
+  age.secrets.anki-key = {
+    file = ../secrets/anki.key.age;
+    owner = "kfish";
+  };
+
   # The WinApps Windows VM container needs these for folder sharing with the host
   boot.kernelModules = [
     "ip_tables"

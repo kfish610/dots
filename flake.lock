@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795823210,
+        "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
+        "owner": "ryantm",
+        "repo": "agenix",
+        "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryantm",
+        "repo": "agenix",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -432,13 +452,15 @@
     },
     "root": {
       "inputs": {
+        "agenix": "agenix",
         "dank-material-shell": "dank-material-shell",
         "home-manager": "home-manager",
         "nix-mineral": "nix-mineral",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "stylix": "stylix",
-        "winapps": "winapps"
+        "winapps": "winapps",
+        "wonderdraft-deb": "wonderdraft-deb"
       }
     },
     "stylix": {
@@ -590,6 +612,24 @@
         "owner": "winapps-org",
         "repo": "winapps",
         "type": "github"
+      }
+    },
+    "wonderdraft-deb": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796069976,
+        "lfs": true,
+        "narHash": "sha256-TsJojgx7fSLhMcp4fB3GDFzSco4cJcWJ/LC8WJVnAKs=",
+        "ref": "refs/heads/main",
+        "rev": "ec8d20967426c32b0753e5080f5ba7382ae57595",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/kfish610/wonderdraft-deb.git"
+      },
+      "original": {
+        "lfs": true,
+        "type": "git",
+        "url": "ssh://git@github.com/kfish610/wonderdraft-deb.git"
       }
     }
   },

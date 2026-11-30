@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 {
   # Stylix's Anki target uses base07 for subtle borders and highlights, which is bright on a dark palette
@@ -17,7 +22,7 @@
       default = true;
       sync = {
         username = "kfish610@gmail.com";
-        keyFile = ../../secrets/anki.key;
+        keyFile = osConfig.age.secrets.anki-key.path;
       };
     };
   };

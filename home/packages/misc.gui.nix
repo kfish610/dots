@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  wonderdraft-deb,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -18,16 +22,8 @@
     # Tools
     pciutils
 
-    (wonderdraft.overrideAttrs (old: {
-      # Put back together the split .deb (it was too large for GitHub)
-      src = pkgs.runCommand "wonderdraft.deb" { } ''
-        cat ${../../secrets/wonderdraft}/* > $out
-
-        head -c 8 $out | grep -q '^!<arch>$' || {
-          echo "secrets/ is still git-crypt locked; see the README" >&2
-          exit 1
-        }
-      '';
-    }))
+    (wonderdraft.overrideAttrs {
+      src = "${wonderdraft-deb}/Wonderdraft-1.1.8.2b-Linux64.deb";
+    })
   ];
 }

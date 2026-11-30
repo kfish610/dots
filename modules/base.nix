@@ -45,6 +45,8 @@
   };
   console.keyMap = "us";
 
+  age.identityPaths = [ "/home/kfish/.ssh/id_ed25519" ];
+
   # Needed for lots of compatibility things!
   # Namely conda/mamba/poetry
   programs.nix-ld = {

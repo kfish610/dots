@@ -1,8 +1,13 @@
-{ pkgs, ... }:
+{
+  agenix,
+  pkgs,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
     # Tools
+    agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     fastfetch
     jq
     ncdu

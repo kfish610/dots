@@ -7,7 +7,7 @@ my laptop.
 
 This is implemented as a flake, which is soft-linked as `/etc/nixos`,
 then run with `sudo nixos-rebuild switch`. If the hostname of the computer does
-not match exactly either `wsl`, `klaptop`, or `kdesktop`, the first run must be
+not match exactly `wsl`/`klaptop`/`kdesktop`/`kserver`, the first run must be
 in this folder with `sudo nixos-rebuild switch --flake .#hostname` with
 whichever hostname is desired, after which it will detect the correct
 configuration by hostname as usual, since both of those configurations set the
@@ -18,11 +18,9 @@ Since this is a flake, we can no longer update our installation with
 have little use for channels, unless you want to use `nix-shell`. Instead,
 update by running `nix flake update` before rebuilding.
 
-There are some files encrypted with git-crypt in this repository (mainly a .deb
-file which is not free), so to unlock it, one needs to use the base64 encoded key,
-which is exported by `git-crypt export-key - | base64 | wl-copy`, and is used with
-`wl-paste | base64 -d | git-crypt unlock -`. The base64 encoding is only for easy
-storage and transport within, for example, a password manager.
+`secrets/` is encrypted with [agenix](https://github.com/ryantm/agenix)
+using `~/.ssh/id_ed25519`. NixOS decrypts `age.secrets` at activation, and edits
+are done from `secrets/` with `agenix -e <file>.age`.
 
 ## Architecture & Rationale
 
