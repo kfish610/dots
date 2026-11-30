@@ -80,4 +80,7 @@
   # The loader finds drivers by scanning LD_LIBRARY_PATH and system lib dirs
   # itself, so it never sees nix-ld's path; point it at the driver directly.
   environment.sessionVariables.ZE_ENABLE_ALT_DRIVERS = "${pkgs.intel-compute-runtime}/lib/libze_intel_gpu.so.1";
+  # Wheel-bundled OpenCL loaders (used by oneDNN for XPU kernels) only search
+  # /etc/OpenCL/vendors; NixOS keeps the ICD files under /run/opengl-driver.
+  environment.etc."OpenCL/vendors".source = "/run/opengl-driver/etc/OpenCL/vendors";
 }
