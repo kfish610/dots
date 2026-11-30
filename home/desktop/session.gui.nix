@@ -46,7 +46,7 @@ in
     enable = true;
 
     events = {
-      before-sleep = lock;
+      before-sleep = "${lock} -f";
       lock = "${lock} -f";
     };
   };

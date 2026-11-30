@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -34,6 +36,7 @@
   outputs =
     {
       nixpkgs,
+      nixos-hardware,
       home-manager,
       nixos-wsl,
       stylix,
@@ -80,7 +83,11 @@
         };
 
       mkGuiSystem =
-        host: tag:
+        {
+          host,
+          tag,
+          modules ? [ ],
+        }:
         mkSystem {
           inherit host;
           info = [
@@ -91,16 +98,24 @@
           modules = [
             stylix.nixosModules.stylix
             { home-manager.sharedModules = [ dank-material-shell.homeModules.dank-material-shell ]; }
-          ];
+          ]
+          ++ modules;
         };
     in
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
 
       nixosConfigurations = {
-        klaptop = mkGuiSystem ./hosts/klaptop "laptop";
+        klaptop = mkGuiSystem {
+          host = ./hosts/klaptop;
+          tag = "laptop";
+          modules = [ nixos-hardware.nixosModules.framework-intel-core-ultra-series3 ];
+        };
 
-        kdesktop = mkGuiSystem ./hosts/kdesktop "desktop";
+        kdesktop = mkGuiSystem {
+          host = ./hosts/kdesktop;
+          tag = "desktop";
+        };
 
         kserver = mkSystem {
           host = ./hosts/kserver;

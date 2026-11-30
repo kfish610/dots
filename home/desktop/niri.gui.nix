@@ -24,9 +24,6 @@ let
     matches = map (m: {
       match._props = m;
     });
-    spawnAtStartup = map (argv: {
-      spawn-at-startup._args = argv;
-    });
 
     dms-ipc = args: {
       spawn = [
@@ -41,7 +38,6 @@ let
   inherit (util)
     windowRules
     matches
-    spawnAtStartup
     dms-ipc
     ignoreLocked
     ;
@@ -88,27 +84,20 @@ in
         };
       };
 
-      _children =
-        windowRules [
-          {
-            clip-to-geometry = true;
-            geometry-corner-radius = 10.0;
-          }
-          {
-            # Catch Chrome popups, which aren't detectable as popups otherwise
-            _children = matches [ { app-id = "^chrome-.*-Default$"; } ];
+      _children = windowRules [
+        {
+          clip-to-geometry = true;
+          geometry-corner-radius = 10.0;
+        }
+        {
+          # Catch Chrome popups, which aren't detectable as popups otherwise
+          _children = matches [ { app-id = "^chrome-.*-Default$"; } ];
 
-            open-floating = true;
-            default-column-width = { };
-            default-window-height = { };
-          }
-        ]
-        ++ spawnAtStartup [
-          [
-            lock
-            "-f"
-          ]
-        ];
+          open-floating = true;
+          default-column-width = { };
+          default-window-height = { };
+        }
+      ];
 
       binds = {
         "Mod+Left".focus-column-or-monitor-left = { };

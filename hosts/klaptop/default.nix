@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -10,6 +10,13 @@
 
   networking.hostName = "klaptop";
 
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  boot.initrd.luks.devices."cryptroot" = {
+    device = lib.mkDefault "/dev/disk/by-partlabel/NIXROOT";
+    allowDiscards = true;
+  };
+
   services.automatic-timezoned.enable = true;
 
   # For dms battery status
@@ -20,16 +27,13 @@
     pd.enable = true;
   };
 
+  services.fprintd.enable = true;
+
   boot.kernel.sysctl."vm.swappiness" = 180;
 
-  boot.loader.systemd-boot = {
-    extraInstallCommands = ''
-      echo "auto-entries false" >> /boot/loader/loader.conf
-    '';
-    windows."11" = {
-      efiDeviceHandle = "HD0b";
-      sortKey = "0_windows";
-    };
+  boot.loader.systemd-boot.windows."11" = {
+    efiDeviceHandle = "HD0b";
+    sortKey = "0_windows";
   };
 
   # Logitech/Solaar
