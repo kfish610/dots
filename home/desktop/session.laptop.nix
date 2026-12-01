@@ -6,7 +6,7 @@
 }:
 
 let
-  inherit (config.lib.session) lock monitors chrome;
+  inherit (config.lib.session) lock monitors;
 in
 {
   services.swayidle.timeouts = [
@@ -23,16 +23,5 @@ in
       timeout = 1800;
       command = "${lib.getExe' pkgs.systemd "systemctl"} suspend";
     }
-  ];
-
-  autostart.rot8 = {
-    description = "Screen rotation daemon";
-    command = [ (lib.getExe pkgs.rot8) ];
-    restart = true;
-  };
-
-  autostart.google-chrome-work.command = lib.mkForce [
-    chrome
-    "--profile-directory=Profile 5"
   ];
 }

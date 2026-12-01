@@ -197,7 +197,7 @@
       useFahrenheit = true;
 
       # Performance monitoring settings
-      selectedGpuIndex = 1;
+      selectedGpuIndex = lib.mkDefault 0;
 
       # Control Center settings
       networkPreference = "auto";

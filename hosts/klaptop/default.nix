@@ -12,6 +12,14 @@
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # Panther Lake uses xe; override nixos-hardware's i915 + legacy VA-API defaults
+  hardware.intelgpu = {
+    driver = "xe";
+    vaapiDriver = "intel-media-driver";
+  };
+
+  services.thermald.enable = true;
+
   boot.initrd.luks.devices."cryptroot" = {
     device = lib.mkDefault "/dev/disk/by-partlabel/NIXROOT";
     allowDiscards = true;
