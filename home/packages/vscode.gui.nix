@@ -1,6 +1,11 @@
 { lib, pkgs, ... }:
 
 let
+  # Electron doesn't auto-detect gnome-keyring under XDG_CURRENT_DESKTOP=niri
+  vscode = pkgs.vscode.override {
+    commandLineArgs = "--password-store=gnome-libsecret";
+  };
+
   vscode-workspaces = pkgs.writeShellApplication {
     name = "vscode-workspaces";
     runtimeInputs = [
@@ -10,7 +15,7 @@ let
     text = ''
       WS="$HOME/.config/Code/User/workspaceStorage"
       APPS="''${XDG_DATA_HOME:-$HOME/.local/share}/applications"
-      SRC=${pkgs.vscode}/share/applications/code.desktop
+      SRC=${vscode}/share/applications/code.desktop
       MAX=15
 
       decode() { printf '%b' "''${1//%/\\x}"; }
@@ -109,7 +114,7 @@ let
 in
 {
   home.packages = [
-    pkgs.vscode
+    vscode
     vscode-workspaces
   ];
 
