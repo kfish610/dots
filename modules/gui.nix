@@ -68,6 +68,7 @@
 
   # Misc. services
   services.printing.enable = true;
+  services.earlyoom.enableNotifications = true;
 
   # Programs that have to be enabled in the system config to work properly
   programs = {

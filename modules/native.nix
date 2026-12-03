@@ -10,8 +10,10 @@
 
   zramSwap.enable = true;
 
-  systemd.oomd = {
-    enableRootSlice = true;
-    enableUserSlices = true;
+  systemd.oomd.enable = false;
+
+  services.earlyoom = {
+    enable = true;
+    freeMemThreshold = 5;
   };
 }

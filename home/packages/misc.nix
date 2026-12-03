@@ -5,13 +5,14 @@
 }:
 
 {
+  programs.nix-index.enable = true;
+
   home.packages = with pkgs; [
     # Tools
     agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     fastfetch
     jq
     ncdu
-    nix-index
     unzip
 
     # Networking

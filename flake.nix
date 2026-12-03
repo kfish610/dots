@@ -27,6 +27,9 @@
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-index-database.url = "github:nix-community/nix-index-database";
+    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
+
     wonderdraft-deb = {
       url = "git+ssh://git@github.com/kfish610/wonderdraft-deb.git?lfs=1";
       flake = false;
@@ -44,6 +47,7 @@
       winapps,
       nix-mineral,
       agenix,
+      nix-index-database,
       wonderdraft-deb,
       ...
     }:
@@ -53,6 +57,7 @@
         home-manager.useUserPackages = true;
         home-manager.useGlobalPkgs = true;
         home-manager.backupFileExtension = "hm-bak";
+        home-manager.sharedModules = [ nix-index-database.homeModules.nix-index ];
 
         # Loads default.nix, which then recursively
         # loads the contents of the home folder
