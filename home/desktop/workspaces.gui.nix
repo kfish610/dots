@@ -18,9 +18,9 @@ let
 
     runtimeInputs = [
       config.wayland.windowManager.niri.package
+      config.programs.dank-material-shell.package
       config.lib.autostart.window
       pkgs.jq
-      pkgs.procps
     ];
 
     text = ''
@@ -54,7 +54,7 @@ let
         done
       }
 
-      while pgrep swaylock >/dev/null; do sleep 1; done
+      while [[ $(dms ipc lock isLocked 2>/dev/null) == true ]]; do sleep 1; done
 
       # Back to front, since each column goes in at the front and the first workspace
       # should end up in view

@@ -1,12 +1,10 @@
 {
   pkgs,
-  config,
   lib,
   ...
 }:
 
 let
-  lock = lib.getExe config.programs.swaylock.package;
   chrome = lib.getExe pkgs.google-chrome;
 
   wait-for-tray = pkgs.writeShellApplication {
@@ -17,8 +15,6 @@ let
   };
 in
 {
-  lib.session = { inherit lock chrome; };
-
   # Prefer Wayland for Qt apps, falling back to X11 for ones without the plugin (e.g. the Android emulator)
   systemd.user.sessionVariables.QT_QPA_PLATFORM = "wayland;xcb";
 
@@ -34,20 +30,6 @@ in
     kitty = {
       enable = true;
       settings.confirm_os_window_close = 0;
-    };
-
-    swaylock = {
-      enable = true;
-      settings.ignore-empty-password = true;
-    };
-  };
-
-  services.swayidle = {
-    enable = true;
-
-    events = {
-      before-sleep = "${lock} -f";
-      lock = "${lock} -f";
     };
   };
 

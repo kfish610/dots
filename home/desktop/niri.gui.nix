@@ -6,8 +6,6 @@
 }:
 
 let
-  inherit (config.lib.session) lock;
-
   util = {
     niri = lib.getExe config.wayland.windowManager.niri.package;
 
@@ -44,12 +42,6 @@ let
 in
 {
   lib.niri = util;
-
-  # How the session's idle timeouts turn monitors off and back on
-  lib.session.monitors = {
-    off = "${util.niri} msg action power-off-monitors";
-    on = "${util.niri} msg action power-on-monitors";
-  };
 
   wayland.windowManager.niri = {
     enable = true;
@@ -152,9 +144,9 @@ in
           "toggle"
         ];
         "Mod+Return".spawn = [ terminal ];
-        "Mod+L".spawn = [
-          lock
-          "-f"
+        "Mod+L" = dms-ipc [
+          "lock"
+          "lock"
         ];
         "Print".screenshot = { };
         "Alt+Print".screenshot-window = { };

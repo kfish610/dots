@@ -199,6 +199,24 @@
       # Performance monitoring settings
       selectedGpuIndex = lib.mkDefault 0;
 
+      # Lock screen (blank until typing, swaylock-style ring + parallel fingerprint)
+      enableFprint = true;
+      lockBeforeSuspend = true;
+      lockScreenWidgetInstances = [
+        {
+          id = "lock_auth";
+          widgetType = "lockAuth";
+          enabled = true;
+          config = {
+            displayPreferences = [ "all" ];
+            syncPositionAcrossScreens = true;
+            style = "ring";
+            profileVisibility = "never";
+            passwordVisibility = "typing";
+          };
+        }
+      ];
+
       # Control Center settings
       networkPreference = "auto";
       controlCenterShowNetworkIcon = true;
