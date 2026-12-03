@@ -44,5 +44,7 @@
       name = "BreezeX-RosePine-Linux";
       size = 24;
     };
+
+    targets.plymouth.enable = false;
   };
 }

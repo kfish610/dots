@@ -8,6 +8,8 @@
 {
   imports = [ ./stylix ];
 
+  boot.plymouth.enable = true;
+
   # Use networkmanager for networking
   networking.networkmanager = {
     enable = true;
