@@ -9,7 +9,7 @@
 
   networking.hostName = "kserver";
 
-  boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.systemd-boot.enable = true;
   security.sudo.execWheelOnly = true;
 
   nix-mineral = {

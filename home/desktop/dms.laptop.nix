@@ -2,6 +2,8 @@
 
 {
   programs.dank-material-shell.settings = {
+    greeterEnableFprint = true;
+
     acLockTimeout = 300;
     acPostLockMonitorTimeout = 30;
     acSuspendTimeout = 1800;

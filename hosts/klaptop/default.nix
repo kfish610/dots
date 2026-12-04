@@ -23,6 +23,10 @@
   boot.initrd.luks.devices."cryptroot" = {
     device = lib.mkDefault "/dev/disk/by-partlabel/NIXROOT";
     allowDiscards = true;
+    crypttabExtraOpts = [
+      "tpm2-device=auto"
+      "tpm2-measure-pcr=yes"
+    ];
   };
 
   services.automatic-timezoned.enable = true;
@@ -38,11 +42,6 @@
   services.fprintd.enable = true;
 
   boot.kernel.sysctl."vm.swappiness" = 180;
-
-  boot.loader.systemd-boot.windows."11" = {
-    efiDeviceHandle = "HD0b";
-    sortKey = "0_windows";
-  };
 
   # Logitech/Solaar
   hardware.logitech.wireless.enable = true;

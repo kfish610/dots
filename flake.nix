@@ -15,8 +15,11 @@
     stylix.url = "github:nix-community/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
-    dank-material-shell.url = "github:AvengeMedia/DankMaterialShell";
-    dank-material-shell.inputs.nixpkgs.follows = "nixpkgs";
+    dms.url = "github:duxlabs-dev/dux-shell";
+    dms.inputs.nixpkgs.follows = "nixpkgs";
+
+    dms-greeter.url = "github:duxlabs-dev/dux-greeter";
+    dms-greeter.inputs.nixpkgs.follows = "nixpkgs";
 
     winapps.url = "github:winapps-org/winapps";
     winapps.inputs.nixpkgs.follows = "nixpkgs";
@@ -43,7 +46,8 @@
       home-manager,
       nixos-wsl,
       stylix,
-      dank-material-shell,
+      dms,
+      dms-greeter,
       winapps,
       nix-mineral,
       agenix,
@@ -102,7 +106,8 @@
           ];
           modules = [
             stylix.nixosModules.stylix
-            { home-manager.sharedModules = [ dank-material-shell.homeModules.dank-material-shell ]; }
+            dms-greeter.nixosModules.default
+            { home-manager.sharedModules = [ dms.homeModules.default ]; }
           ]
           ++ modules;
         };

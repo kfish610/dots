@@ -10,11 +10,6 @@
 
   networking.hostName = "kdesktop";
 
-  boot.loader.systemd-boot.windows."11" = {
-    efiDeviceHandle = "HD0b";
-    sortKey = "0_windows";
-  };
-
   services.openssh = {
     enable = true;
     settings = {

@@ -10,6 +10,22 @@
 
   boot.plymouth.enable = true;
 
+  boot.loader.limine = {
+    enable = true;
+    secureBoot = {
+      enable = true;
+      autoGenerateKeys = true;
+    };
+    extraConfig = ''
+      firmware_logo: yes
+    '';
+    extraEntries = ''
+      /Windows 11
+        protocol: efi_boot_entry
+        entry: Windows Boot Manager
+    '';
+  };
+
   # Use networkmanager for networking
   networking.networkmanager = {
     enable = true;
@@ -45,20 +61,6 @@
 
   programs.nix-ld.libraries = with pkgs; [ vulkan-loader ];
 
-  # Autologin with greetd
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-        command = "${lib.getExe' pkgs.greetd "agreety"} --cmd niri-session";
-      };
-      initial_session = {
-        user = "kfish";
-        command = "niri-session";
-      };
-    };
-  };
-
   # Use Pipewire for audio
   security.rtkit.enable = true;
   services.pipewire = {
@@ -78,6 +80,12 @@
     # dconf, pam.services.swaylock, gnome-keyring, XDG autostart.
     # Actual niri configuration lives in home/desktop/niri.gui.nix.
     niri.enable = true;
+
+    dms-greeter = {
+      enable = true;
+      compositor.name = "niri";
+      configHome = "/home/kfish";
+    };
 
     wireshark = {
       enable = true;
