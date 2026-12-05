@@ -32,4 +32,19 @@
   # Wheel-bundled OpenCL loaders (used by oneDNN for XPU kernels) only search
   # /etc/OpenCL/vendors; NixOS keeps the ICD files under /run/opengl-driver.
   environment.etc."OpenCL/vendors".source = "/run/opengl-driver/etc/OpenCL/vendors";
+
+  # Mesa 26.3+ ANV enables Xe2 CCS buffer compression globally, corrupting
+  # Discord's Vulkan-exported linear NV12 DMA-BUFs read by intel-media-driver
+  # (green video on both AV1 and H.264). Scoping noccs to Discord fixes video
+  # while keeping hardware encode and Niri PipeWire DMA-BUF screenshare working.
+  nixpkgs.overlays = [
+    (_: prev: {
+      discord = prev.discord.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
+        buildCommand = old.buildCommand + ''
+          wrapProgram $out/bin/Discord --set INTEL_DEBUG noccs
+        '';
+      });
+    })
+  ];
 }
