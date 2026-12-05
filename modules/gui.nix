@@ -9,6 +9,7 @@
   imports = [ ./stylix ];
 
   boot.plymouth.enable = true;
+  boot.consoleLogLevel = 3;
 
   boot.loader.limine = {
     enable = true;
