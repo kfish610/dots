@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware.nix
+    ./vpn.nix
     ../../modules/base.nix
     ../../modules/native.nix
   ];

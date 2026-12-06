@@ -5,6 +5,38 @@
   ...
 }:
 
+let
+  mkWgProfile =
+    {
+      id,
+      allowedIps,
+      autoconnect ? false,
+      routeMetric ? null,
+    }:
+    {
+      connection = {
+        inherit id autoconnect;
+        type = "wireguard";
+        interface-name = "wg0";
+      };
+      wireguard.private-key = "$WG_PRIVATE_KEY";
+      "wireguard-peer.I4FwDqe5RGqX5ZnmpwZwChMX9+rNEQUXR0FCrqfrjwg=" = {
+        endpoint = "vpn.kfish.dev:51820";
+        allowed-ips = allowedIps;
+      };
+      ipv4 = {
+        method = "manual";
+        address1 = {
+          kdesktop = "10.100.0.50/24";
+          klaptop = "10.100.0.25/24";
+        }.${config.networking.hostName};
+      }
+      // lib.optionalAttrs (routeMetric != null) {
+        route-metric = routeMetric;
+      };
+      ipv6.method = "disabled";
+    };
+in
 {
   imports = [ ./stylix ];
 
@@ -32,6 +64,23 @@
     enable = true;
     plugins = [ pkgs.networkmanager-openconnect ];
     dns = "systemd-resolved";
+
+    ensureProfiles = {
+      environmentFiles = [ config.age.secrets.wg-client.path ];
+      profiles = {
+        kserver = mkWgProfile {
+          id = "kserver";
+          allowedIps = "10.100.0.0/24;192.168.4.0/22;";
+          autoconnect = config.networking.hostName == "klaptop";
+          # Stay above Wi-Fi (600) so wg0's 192.168.4.0/22 route never hijacks home LAN
+          routeMetric = 700;
+        };
+        kserver-all = mkWgProfile {
+          id = "kserver-all";
+          allowedIps = "0.0.0.0/0;";
+        };
+      };
+    };
   };
 
   # Use systemd-resolved for DNS resolution
@@ -146,9 +195,12 @@
   # Docker setup
   virtualisation.docker.enable = true;
 
-  age.secrets.anki-key = {
-    file = ../secrets/anki.key.age;
-    owner = "kfish";
+  age.secrets = {
+    anki-key = {
+      file = ../secrets/anki.key.age;
+      owner = "kfish";
+    };
+    wg-client.file = ../secrets/wg-${config.networking.hostName}.env.age;
   };
 
   users.users.kfish.extraGroups = [
