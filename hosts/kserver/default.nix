@@ -9,7 +9,10 @@
 
   networking.hostName = "kserver";
 
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 10;
+  };
   security.sudo.execWheelOnly = true;
 
   nix-mineral = {
@@ -37,8 +40,12 @@
     (import ../../secrets/keys.nix).users
   );
 
+  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+
   boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];
   boot.kernelModules = [ "msi-ec" ];
+  # EC is 13P3EMS1.105 (not in msi-ec's table); same register map as .107 so this is safe
+  boot.extraModprobeConfig = "options msi-ec firmware=13P3EMS1.107";
 
   # Cap battery at 60%, reset persistent MSI Center fan/shift state, and turn off LEDs/webcam
   systemd.services.msi-ec-setup = {
@@ -62,7 +69,11 @@
   };
 
   services.thermald.enable = true;
-  services.smartd.enable = true;
+  services.smartd = {
+    enable = true;
+    # Don't wake a spun-down HDD every 30m just to poll SMART (force check after 48 skips = 24h)
+    defaults.autodetected = "-a -n standby,48,q";
+  };
 
   # Cleanly shut down on long power outages (default HybridSleep fails without swap)
   services.upower = {
@@ -71,5 +82,11 @@
   };
 
   services.logind.settings.Login.HandleLidSwitch = "ignore";
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
+  };
   boot.kernelParams = [ "consoleblank=60" ];
 }

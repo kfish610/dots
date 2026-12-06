@@ -45,7 +45,7 @@
   };
   console.keyMap = "us";
 
-  age.identityPaths = [ "/home/kfish/.ssh/id_ed25519" ];
+  age.identityPaths = lib.mkDefault [ "/home/kfish/.ssh/id_ed25519" ];
 
   # Needed for lots of compatibility things!
   # Namely conda/mamba/poetry

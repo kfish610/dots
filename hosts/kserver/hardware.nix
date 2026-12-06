@@ -19,13 +19,30 @@
   boot.kernelModules = [ "kvm-intel" ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/f43c5b92-f6fb-4f10-a6ce-c8cc6bac5792";
+    device = "/dev/disk/by-uuid/248d1513-0826-40c3-b5d1-333227fe6905";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/0C25-528B";
     fsType = "vfat";
+  };
+
+  # Automount on demand and unmount when idle so an unplugged USB drive never blocks boot
+  fileSystems."/mnt/backup" = {
+    device = "/dev/disk/by-uuid/21d1d795-b3cd-498a-91e2-79fd08990546";
+    fsType = "ext4";
+    options = [
+      "nofail"
+      "noatime"
+      "nodev"
+      "nosuid"
+      "noexec"
+      "x-systemd.automount"
+      "x-systemd.device-timeout=10s"
+      "x-systemd.idle-timeout=10min"
+      "errors=remount-ro"
+    ];
   };
 
   networking.useDHCP = lib.mkDefault true;
