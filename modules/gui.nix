@@ -26,10 +26,12 @@ let
       };
       ipv4 = {
         method = "manual";
-        address1 = {
-          kdesktop = "10.100.0.50/24";
-          klaptop = "10.100.0.25/24";
-        }.${config.networking.hostName};
+        address1 =
+          {
+            kdesktop = "10.100.0.50/24";
+            klaptop = "10.100.0.25/24";
+          }
+          .${config.networking.hostName};
       }
       // lib.optionalAttrs (routeMetric != null) {
         route-metric = routeMetric;
