@@ -2,8 +2,10 @@
 
 {
   imports = [
+    ./backup.nix
     ./hardware.nix
     ./minecraft.nix
+    ./monitoring.nix
     ./vpn.nix
     ../../modules/base.nix
     ../../modules/native.nix

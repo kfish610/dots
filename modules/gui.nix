@@ -202,7 +202,29 @@ in
       file = ../secrets/anki.key.age;
       owner = "kfish";
     };
+    restic-key.file = ../secrets/restic.key.age;
+    restic-repo.file = ../secrets/restic-${config.networking.hostName}.env.age;
     wg-client.file = ../secrets/wg-${config.networking.hostName}.env.age;
+  };
+
+  # Push encrypted /home backups to kserver's append-only REST server (server prunes locally)
+  services.restic.backups.kserver = {
+    initialize = true;
+    passwordFile = config.age.secrets.restic-key.path;
+    environmentFile = config.age.secrets.restic-repo.path;
+    paths = [ "/home/kfish" ];
+    extraBackupArgs = [
+      "--exclude-caches"
+      "--one-file-system"
+    ];
+    exclude = [
+      "/home/kfish/.cache"
+      "/home/kfish/.local/share/Trash"
+      ".venv"
+      "node_modules"
+      ".lake"
+      "*.iso"
+    ];
   };
 
   users.users.kfish.extraGroups = [
