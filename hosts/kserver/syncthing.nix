@@ -5,11 +5,14 @@ let
     "kdesktop"
     "klaptop"
   ];
-  mkFolder = path: extra: {
-    inherit path;
-    devices = desktops;
-    versioning.type = "staggered";
-  } // extra;
+  mkFolder =
+    path: extra:
+    {
+      inherit path;
+      devices = desktops;
+      versioning.type = "staggered";
+    }
+    // extra;
 in
 {
   age.secrets.syncthing = {
@@ -43,7 +46,9 @@ in
             ".git"
           ];
         };
-        Music = mkFolder "~/Music" { };
+        Music = mkFolder "~/Music" {
+          devices = desktops ++ [ "kphone" ];
+        };
         Wonderdraft = mkFolder "~/Wonderdraft" { };
       };
     };
