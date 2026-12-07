@@ -29,6 +29,7 @@
       environment = {
         LISTEN = "127.0.0.1:45876";
         KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGkEthx/Y09pKcXChvDM+zFjz0c9Q2iic+zOPyjS36OZ";
+        GPU_COLLECTOR = [ "intel_gpu_top" ];
       };
     };
   };
