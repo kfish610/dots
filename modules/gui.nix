@@ -213,17 +213,43 @@ in
     ];
   };
 
-  services.syncthing = {
-    enable = true;
-    user = "kfish";
-    group = "users";
-    dataDir = "/home/kfish";
-    settings.options = {
-      globalAnnounceEnabled = false;
-      relaysEnabled = false;
-      natEnabled = false;
+  services.syncthing =
+    let
+      mkFolder = path: extra: {
+        inherit path;
+        devices = [ "kserver" ];
+      } // extra;
+    in
+    {
+      enable = true;
+      user = "kfish";
+      group = "users";
+      dataDir = "/home/kfish";
+      settings = {
+        options = {
+          listenAddresses = [ ];
+          localAnnounceEnabled = false;
+          globalAnnounceEnabled = false;
+          relaysEnabled = false;
+          natEnabled = false;
+        };
+        devices.kserver = {
+          id = "NNRJ3O2-LKIX7XI-Z2QIF34-IARJASM-XBM43NK-3HT4ABB-55FTJXD-MSD2RAU";
+          addresses = [ "tcp://sync.kfish.dev" ];
+        };
+        folders = {
+          Documents = mkFolder "~/Documents/Synced" { };
+          Obsidian = mkFolder "~/Documents/Obsidian" {
+            ignorePatterns = [
+              ".obsidian/workspace*.json"
+              ".git"
+            ];
+          };
+          Music = mkFolder "~/Music" { };
+          Wonderdraft = mkFolder "~/.local/share/Wonderdraft" { };
+        };
+      };
     };
-  };
 
   users.users.kfish.extraGroups = [
     "networkmanager"
