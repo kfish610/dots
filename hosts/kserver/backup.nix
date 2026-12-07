@@ -43,7 +43,7 @@ in
   networking.firewall.interfaces.enp0s13f0u2u3c2.allowedTCPPorts = [ 8000 ];
 
   services.restic.backups = {
-    local = {
+    kserver = {
       repository = "/mnt/backup/restic";
       passwordFile = config.age.secrets.restic-key.path;
       initialize = true;
@@ -63,14 +63,14 @@ in
       };
     };
 
-    prune-kdesktop = mkClientPrune "kdesktop";
-    prune-klaptop = mkClientPrune "klaptop";
+    kdesktop = mkClientPrune "kdesktop";
+    klaptop = mkClientPrune "klaptop";
   };
 
   systemd.services = {
     # Mount /mnt/backup before backing up and fail cleanly if the USB HDD is unplugged
-    restic-backups-local.unitConfig.RequiresMountsFor = [ "/mnt/backup" ];
-    restic-backups-prune-kdesktop.unitConfig.ConditionPathExists = "/srv/restic/kdesktop/config";
-    restic-backups-prune-klaptop.unitConfig.ConditionPathExists = "/srv/restic/klaptop/config";
+    restic-backups-kserver.unitConfig.RequiresMountsFor = [ "/mnt/backup" ];
+    restic-backups-kdesktop.unitConfig.ConditionPathExists = "/srv/restic/kdesktop/config";
+    restic-backups-klaptop.unitConfig.ConditionPathExists = "/srv/restic/klaptop/config";
   };
 }
