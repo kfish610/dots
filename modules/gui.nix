@@ -108,6 +108,7 @@ in
   };
 
   # Misc. services
+  services.gvfs.enable = true;
   services.printing.enable = true;
   services.earlyoom.enableNotifications = true;
 
