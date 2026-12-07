@@ -34,13 +34,12 @@ in
 
   services.restic.server = {
     enable = true;
+    listenAddress = "127.0.0.1:8000";
     dataDir = "/srv/restic";
     appendOnly = true;
     privateRepos = true;
     htpasswd-file = config.age.secrets.restic-htpasswd.path;
   };
-
-  networking.firewall.interfaces.enp0s13f0u2u3c2.allowedTCPPorts = [ 8000 ];
 
   services.restic.backups = {
     kserver = {

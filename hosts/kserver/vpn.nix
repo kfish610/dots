@@ -1,18 +1,30 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  age.secrets = {
-    ddclient.file = ../../secrets/ddclient.conf.age;
-    wg-kserver.file = ../../secrets/wg-kserver.key.age;
-  };
+  age.secrets.wg-kserver.file = ../../secrets/wg-kserver.key.age;
 
   services.ddclient = {
     enable = true;
     protocol = "porkbun";
     domains = [ "vpn.kfish.dev" ];
-    secretsFile = config.age.secrets.ddclient.path;
+    secretsFile = config.age.secrets.porkbun.path;
     usev6 = "disabled";
   };
+
+  # Remap keys in porkbun.env.age to ddclient.conf keys
+  systemd.services.ddclient.serviceConfig.ExecStartPre = lib.mkAfter [
+    (pkgs.writeShellScript "ddclient-porkbun-keys" ''
+      ${pkgs.gnused}/bin/sed -i \
+        -e 's/^PORKBUN_API_KEY=/apikey=/' \
+        -e 's/^PORKBUN_SECRET_API_KEY=/secretapikey=/' \
+        /run/ddclient/ddclient.conf
+    '')
+  ];
 
   networking = {
     firewall = {

@@ -6,8 +6,8 @@
   services.ntfy-sh = {
     enable = true;
     settings = {
-      base-url = "http://192.168.4.100:2586";
-      listen-http = ":2586";
+      base-url = "https://ntfy.kfish.dev";
+      behind-proxy = true;
       cache-duration = "72h";
     };
   };
@@ -15,7 +15,7 @@
   services.beszel = {
     hub = {
       enable = true;
-      host = "0.0.0.0";
+      environment.APP_URL = "https://status.kfish.dev";
     };
     agent = {
       enable = true;
@@ -33,11 +33,6 @@
       };
     };
   };
-
-  networking.firewall.interfaces.enp0s13f0u2u3c2.allowedTCPPorts = [
-    2586
-    8090
-  ];
 
   # Dead-man's switch for outages kserver cannot report itself (power/ISP loss)
   systemd.services.healthcheck = {

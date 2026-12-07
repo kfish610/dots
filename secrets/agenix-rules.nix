@@ -8,8 +8,8 @@ let
 in
 {
   "anki.key.age".publicKeys = desktops;
-  "ddclient.conf.age".publicKeys = server;
   "healthchecks.key.age".publicKeys = server;
+  "porkbun.env.age".publicKeys = server;
   "restic.htpasswd.age".publicKeys = server;
   "restic.key.age".publicKeys = server;
   "restic-kdesktop.env.age".publicKeys = desktops;

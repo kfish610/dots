@@ -47,6 +47,21 @@
 
   age.identityPaths = lib.mkDefault [ "/home/kfish/.ssh/id_ed25519" ];
 
+  # Use systemd-resolved for DNS resolution
+  networking.nameservers = [
+    "1.1.1.1#one.one.one.one"
+    "1.0.0.1#one.one.one.one"
+  ];
+
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNSSEC = true;
+      DNSOverTLS = true;
+      Domains = [ "~." ];
+    };
+  };
+
   # Needed for lots of compatibility things!
   # Namely conda/mamba/poetry
   programs.nix-ld = {

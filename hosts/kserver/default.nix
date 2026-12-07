@@ -3,6 +3,7 @@
 {
   imports = [
     ./backup.nix
+    ./caddy.nix
     ./hardware.nix
     ./minecraft.nix
     ./monitoring.nix
@@ -44,7 +45,10 @@
     (import ../../secrets/keys.nix).users
   );
 
-  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  age = {
+    identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    secrets.porkbun.file = ../../secrets/porkbun.env.age;
+  };
 
   boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];
   boot.kernelModules = [ "msi-ec" ];
