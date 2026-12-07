@@ -188,7 +188,7 @@ in
       owner = "kfish";
     };
     restic-key.file = ../secrets/restic.key.age;
-    restic-repo.file = ../secrets/restic-${config.networking.hostName}.env.age;
+    restic-env.file = ../secrets/restic.env.age;
     wg-client.file = ../secrets/wg-${config.networking.hostName}.env.age;
   };
 
@@ -196,7 +196,7 @@ in
   services.restic.backups.kserver = {
     initialize = true;
     passwordFile = config.age.secrets.restic-key.path;
-    environmentFile = config.age.secrets.restic-repo.path;
+    environmentFile = config.age.secrets.restic-env.path;
     paths = [ "/home/kfish" ];
     extraBackupArgs = [
       "--exclude-caches"

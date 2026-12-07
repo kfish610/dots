@@ -6,19 +6,6 @@ let
     "--keep-within-weekly 1m"
     "--keep-within-monthly 1y"
   ];
-
-  # Clients are append-only, so kserver runs prune-only jobs locally each week
-  mkClientPrune = host: {
-    repository = "/srv/restic/${host}";
-    passwordFile = config.age.secrets.restic-key.path;
-    user = "restic";
-    pruneOpts = retentionOpts;
-    checkOpts = [ "--read-data-subset=5%" ];
-    timerConfig = {
-      OnCalendar = "Sun 05:00";
-      Persistent = true;
-    };
-  };
 in
 {
   age.secrets = {
@@ -37,7 +24,6 @@ in
     listenAddress = "127.0.0.1:8000";
     dataDir = "/srv/restic";
     appendOnly = true;
-    privateRepos = true;
     htpasswd-file = config.age.secrets.restic-htpasswd.path;
   };
 
@@ -62,14 +48,23 @@ in
       };
     };
 
-    kdesktop = mkClientPrune "kdesktop";
-    klaptop = mkClientPrune "klaptop";
+    # Clients are append-only, so kserver runs prune/check locally each week
+    clients = {
+      repository = "/srv/restic";
+      passwordFile = config.age.secrets.restic-key.path;
+      user = "restic";
+      pruneOpts = retentionOpts;
+      checkOpts = [ "--read-data-subset=5%" ];
+      timerConfig = {
+        OnCalendar = "Sun 05:00";
+        Persistent = true;
+      };
+    };
   };
 
   systemd.services = {
     # Mount /mnt/backup before backing up and fail cleanly if the USB HDD is unplugged
     restic-backups-kserver.unitConfig.RequiresMountsFor = [ "/mnt/backup" ];
-    restic-backups-kdesktop.unitConfig.ConditionPathExists = "/srv/restic/kdesktop/config";
-    restic-backups-klaptop.unitConfig.ConditionPathExists = "/srv/restic/klaptop/config";
+    restic-backups-clients.unitConfig.ConditionPathExists = "/srv/restic/config";
   };
 }
