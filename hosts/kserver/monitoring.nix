@@ -12,9 +12,25 @@
     };
   };
 
-  services.beszel.hub = {
-    enable = true;
-    host = "0.0.0.0";
+  services.beszel = {
+    hub = {
+      enable = true;
+      host = "0.0.0.0";
+    };
+    agent = {
+      enable = true;
+      smartmon = {
+        enable = true;
+        deviceAllow = [
+          "/dev/nvme0"
+          "/dev/sda"
+        ];
+      };
+      environment = {
+        LISTEN = "127.0.0.1:45876";
+        KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGkEthx/Y09pKcXChvDM+zFjz0c9Q2iic+zOPyjS36OZ";
+      };
+    };
   };
 
   networking.firewall.interfaces.enp0s13f0u2u3c2.allowedTCPPorts = [
