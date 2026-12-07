@@ -7,6 +7,7 @@
     ./hardware.nix
     ./minecraft.nix
     ./monitoring.nix
+    ./syncthing.nix
     ./vpn.nix
     ../../modules/base.nix
     ../../modules/native.nix

@@ -1,9 +1,11 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
-  mkProxy = target: {
+  mkProxy = target: opts: {
     useACMEHost = "kfish.dev";
-    extraConfig = "reverse_proxy ${target}";
+    extraConfig =
+      "reverse_proxy ${target}"
+      + lib.optionalString (opts != [ ]) " {\n  ${lib.concatStringsSep "\n  " opts}\n}";
   };
 in
 {
@@ -20,9 +22,10 @@ in
   services.caddy = {
     enable = true;
     virtualHosts = {
-      "status.kfish.dev" = mkProxy "127.0.0.1:8090";
-      "ntfy.kfish.dev" = mkProxy "[::1]:2586";
-      "backup.kfish.dev" = mkProxy "127.0.0.1:8000";
+      "status.kfish.dev" = mkProxy "127.0.0.1:8090" [ ];
+      "ntfy.kfish.dev" = mkProxy "[::1]:2586" [ ];
+      "backup.kfish.dev" = mkProxy "127.0.0.1:8000" [ ];
+      "sync.kfish.dev" = mkProxy "127.0.0.1:8384" [ "header_up Host {upstream_hostport}" ];
     };
   };
 

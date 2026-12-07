@@ -201,6 +201,7 @@ in
     extraBackupArgs = [
       "--exclude-caches"
       "--one-file-system"
+      "--retry-lock=15m"
     ];
     exclude = [
       "/home/kfish/.cache"
@@ -210,6 +211,18 @@ in
       ".lake"
       "*.iso"
     ];
+  };
+
+  services.syncthing = {
+    enable = true;
+    user = "kfish";
+    group = "users";
+    dataDir = "/home/kfish";
+    settings.options = {
+      globalAnnounceEnabled = false;
+      relaysEnabled = false;
+      natEnabled = false;
+    };
   };
 
   users.users.kfish.extraGroups = [
