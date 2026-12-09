@@ -4,7 +4,9 @@
   imports = [
     ./backup.nix
     ./caddy.nix
+    ./dns.nix
     ./hardware.nix
+    ./immich.nix
     ./minecraft.nix
     ./monitoring.nix
     ./syncthing.nix

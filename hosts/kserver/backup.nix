@@ -39,6 +39,8 @@ in
       exclude = [
         "/srv/restic"
         "/srv/minecraft/world"
+        "/srv/immich/thumbs"
+        "/srv/immich/encoded-video"
       ];
       pruneOpts = retentionOpts;
       checkOpts = [ "--read-data-subset=5%" ];

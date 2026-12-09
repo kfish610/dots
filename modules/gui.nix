@@ -18,6 +18,8 @@ let
         inherit id autoconnect;
         type = "wireguard";
         interface-name = "wg0";
+        # WireGuard already encrypts traffic; avoids DoT SNI mismatch on 192.168.4.100
+        dns-over-tls = 0;
       };
       wireguard.private-key = "$WG_PRIVATE_KEY";
       "wireguard-peer.I4FwDqe5RGqX5ZnmpwZwChMX9+rNEQUXR0FCrqfrjwg=" = {
@@ -26,6 +28,8 @@ let
       };
       ipv4 = {
         method = "manual";
+        dns = "192.168.4.100;";
+        dns-search = "~kfish.dev;";
         address1 =
           {
             kdesktop = "10.100.0.50/24";
