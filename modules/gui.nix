@@ -182,6 +182,19 @@ in
             }
           );
     })
+
+    # Mesa 26.3+ ANV enables Xe2 CCS buffer compression globally, corrupting
+    # Discord's Vulkan-exported linear NV12 DMA-BUFs read by intel-media-driver
+    # (green video on both AV1 and H.264). Scoping noccs to Discord fixes video
+    # while keeping hardware encode and Niri PipeWire DMA-BUF screenshare working.
+    (_: prev: {
+      discord = prev.discord.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.makeWrapper ];
+        buildCommand = old.buildCommand + ''
+          wrapProgram $out/bin/Discord --set INTEL_DEBUG noccs
+        '';
+      });
+    })
   ];
 
   # Docker setup
@@ -220,10 +233,13 @@ in
 
   services.syncthing =
     let
-      mkFolder = path: extra: {
-        inherit path;
-        devices = [ "kserver" ];
-      } // extra;
+      mkFolder =
+        path: extra:
+        {
+          inherit path;
+          devices = [ "kserver" ];
+        }
+        // extra;
     in
     {
       enable = true;
