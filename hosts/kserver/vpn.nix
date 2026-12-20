@@ -62,6 +62,5 @@
     };
   };
 
-  # nix-mineral sets net.ipv4.ip_forward = 0, overriding networking.nat's conf.all.forwarding = 1
-  boot.kernel.sysctl."net.ipv4.ip_forward" = lib.mkForce 1;
+  nix-mineral.settings.network.ip-forwarding = true;
 }

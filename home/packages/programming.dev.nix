@@ -51,7 +51,6 @@
     # Rocq
     rocq-core
     rocqPackages.vsrocq-language-server
-    rocqPackages.coq-lsp
 
     # Exercism
     exercism
@@ -78,7 +77,7 @@
     dune
 
     # Python
-    python312
+    python314
     uv
 
     # Qt

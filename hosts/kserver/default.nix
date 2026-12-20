@@ -55,7 +55,7 @@
 
   boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];
   boot.kernelModules = [ "msi-ec" ];
-  # EC is 13P3EMS1.105 (not in msi-ec's table); same register map as .107 so this is safe
+  # EC is 13P3EMS1.105 (same map as .107); drop once nixpkgs' msi-ec updates past 2026-08-02 for 13P3EMS1.1 prefix matching
   boot.extraModprobeConfig = "options msi-ec firmware=13P3EMS1.107";
 
   # Cap battery at 60%, reset persistent MSI Center fan/shift state, and turn off LEDs/webcam

@@ -2,7 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    nvtopPackages.intel
+    nvtop
     clinfo
   ];
 }

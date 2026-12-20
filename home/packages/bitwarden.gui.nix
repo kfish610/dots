@@ -6,25 +6,16 @@
 }:
 
 let
-  # Desktop (polkit/fingerprint) unlock is in bw, but gated by the server flag
-  # biometrics-sdk-ipc, which is rolled out per account and still off for mine.
-  # Drop the patch once this prints true (after `bw sync`):
-  #   jq '[.. | .featureStates? // empty | .["biometrics-sdk-ipc"]] | unique' ~/.config/Bitwarden\ CLI/data.json
-  bitwarden-cli = pkgs.bitwarden-cli.overrideAttrs (old: {
-    postPatch = old.postPatch + ''
-      substituteInPlace \
-        apps/cli/src/key-management/cli-biometrics-service.ts \
-        apps/cli/src/service-container/service-container.ts \
-        --replace-fail "getFeatureFlag(FeatureFlag.BiometricsSDKIPC)" \
-          "getFeatureFlag(FeatureFlag.BiometricsSDKIPC).then(() => true)"
-    '';
-    # bw only looks for the desktop's proxy in FHS paths like /opt/Bitwarden
-    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.makeWrapper ];
-    postFixup = (old.postFixup or "") + ''
+  # bw only looks for the desktop's proxy in FHS paths like /opt/Bitwarden
+  bitwarden-cli = pkgs.symlinkJoin {
+    name = "bitwarden-cli-${pkgs.bitwarden-cli.version}";
+    paths = [ pkgs.bitwarden-cli ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
       wrapProgram $out/bin/bw --set-default BITWARDEN_DESKTOP_PROXY_PATH \
         ${pkgs.bitwarden-desktop}/libexec/desktop_proxy
     '';
-  });
+  };
 
   # Automatically load SSH passwords from Bitwarden for the hosts without key-based auth
   # By item ID, since names like "illinois.edu" match several items
@@ -82,9 +73,8 @@ in
             flock -n "$session.lock" bw sync </dev/null &>/dev/null
         }
         get && { refresh; exit; }
-        # Unlocks through the desktop app (polkit/fingerprint). The timeout
-        # guards against bw hanging after printing the session (bitwarden/clients#24446).
-        (umask 077; timeout 90 bw unlock --raw </dev/null >"$session") || true
+        # Unlocks through the desktop app (polkit/fingerprint)
+        (umask 077; bw unlock --raw </dev/null >"$session") || true
         get && { refresh; exit; }
       fi
 
